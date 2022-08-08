@@ -12,7 +12,7 @@ The amplicon sequences were processed using DADA2 along with the SILVA NR99 Ref 
 
 Metagenomic reads were taxonomically and functionally annotated using a custom pipeline, described at ______________________________.
 
-The analysis covered in this wiki encapsulates ________________.
+The data files and R script provided under this repository begins with the output from DADA2 (ASV abundances and taxonomy) and functional annotation of metagenomic reads and subsequently covers all analyses and generates the main figures presented in the manuscript.
 
 ## Files provided under this repository for replication of analysis and results
 
