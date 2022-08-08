@@ -1,4 +1,4 @@
-This wiki page describes the data processing, analysis and results presented in the manuscript "Variations in Atlantic water influx and sea-ice cover drive taxonomic and functional shifts in Arctic marine bacterial communities".
+This wiki page describes the analysis and results presented in the manuscript "Variations in Atlantic water influx and sea-ice cover drive taxonomic and functional shifts in Arctic marine bacterial communities".
 
 # Description of the raw data and files provided in this repository
 
