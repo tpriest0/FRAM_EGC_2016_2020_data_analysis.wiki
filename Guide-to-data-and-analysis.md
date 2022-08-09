@@ -16,7 +16,7 @@ The data files and R script provided under this repository begin with the output
 
 ## Files provided under this repository for replication of analysis and results
 
-In order to recreate the analysis performed during our study, we have provided the main input files along with an R script. The R script can be found here ___________ and incorporates the amplicon and metagenome analysis.
+In order to recreate the analysis performed during our study, we have provided the main input files along with an R script, available under the main branch of this repository. 
 
 For the amplicon part of the analysis, the files provided include:
 1. FRAM_RAS_EGC_ASV_raw (ASV abundance matrix - output from DADA2 pipeline)
