@@ -6,15 +6,11 @@ For this study, a total of 84 samples of 16S amplicon sequences were generated a
 
 The amplicon data spanned a total of four years (2016 - 2020), but incorporates two 2-year time-series from samples collected at fixed moorings in the East Greenland Current in the Fram Strait. 
 
-The metagenomes are derived from nine samples collected during 2016-2017.
-
 The amplicon sequences were processed using DADA2 along with the SILVA NR99 Ref 138 database for taxonomic classification. For details on the DADA2 pipeline employed, see _________________________.
-
-Metagenomic reads were taxonomically and functionally annotated using a custom pipeline, described at ______________________________.
 
 The data files and R script provided under this repository begin with the output from DADA2 (ASV abundances and taxonomy) and functional annotation of metagenomic reads and subsequently covers all analyses and generates the main figures presented in the manuscript.
 
-## Files provided under this repository for replication of analysis and results
+## Files provided under this repository for replication of 16S amplicon analysis and results
 
 In order to recreate the analysis performed during our study, we have provided the main input files along with an R script, available under the main branch of this repository. 
 
@@ -30,4 +26,9 @@ For the metagenome part of the analysis, the files provided include:
 3. FRAM_RAS_EGC_community_functional_profile_ALDEX_sig_enr_genes_detailed (Results from Aldex2 generated in the study, after manual curation)
 4. FRAM_RAS_EGC_community_functional_profile_ALDEX_sig_enr_genes_grouped (Results from Aldex2 generated in the study, after manual curation)
 
+## Analysis of metagenomic HiFi reads
+
+The metagenomes are derived from nine samples collected during 2016-2017 and were generated on a PacBio Sequel IIe platform, resulting in HiFi reads. 
+
+HiFi reads were taxonomically and functionally annotated using custom pipelines, see wiki pages on the right for details. 
 
