@@ -10,13 +10,20 @@ Each of the nine samples was processed individually for assembly and binning. Th
 
 Metagenomic assembly was performed using metaflye v2.8 (conda installation) with the following command:
 
-`flye --pacbio-hifi input.fasta --keep-haplotypes --hifi-error 0.01 --meta -t 20 -o flye_output`
+`for i in *.fasta ; do j=$( echo $i | sed 's/.fasta//' ) ; flye --pacbio-hifi ${i}.fasta --keep-haplotypes --hifi-error 0.01 --meta -t 20 -o ${j}_flye_output`
 
-To generate depth information for the binning programs, raw reads from all nine metagenomes were recruited to each of the generated assembled contigs files using minimap2 v__ with the following command:
+The assembly graphs were then manually inspected using Bandage. The assembly files were then filtered to remove small contigs and the names of contigs reformatted to prevent problems later, these steps were performed using a script from the Anvi'o package v7.1 (conda installed). The following command was used:
 
-`for i in sample_1_reads sample_2_reads sample_3_reads sample_4_reads sample_5_reads sample_6_reads sample_7_reads sample_8_reads sample_9_reads ; do minimap2 -ax map-hifi --MD --no-long-join --sam-hit-only -t 10 flye_output/assembly.fasta ${i}.fa > flye_output/mapped_reads/${i}_mapped.sam ; done`
+`for i in *.fasta ; do j=$( echo $i | sed 's/.fasta//' ) ; do mkdir ${j}_flye_output/anvio_pipeline ; anvi-script-reformat-fasta ${j}_flye_output/assembly.fasta -o ${j}_flye_output/anvio_pipeline/${j}_contigs.fa -l 10000 --simplify-names ; done`
 
-Mapped read files were reformatted and converted to 
+To generate depth information for the binning programs, raw reads from all nine metagenomes were recruited to each of the filtered contig files using minimap2 v__ with the following command:
+
+`for i in *.fasta ; do for j in *.fasta ; do k=$( echo $i | sed 's/.fasta//' ) ; minimap2 -ax map-hifi --MD --no-long-join --sam-hit-only -t 10 ${k}_flye_output/anvio_pipeline/${k}_contigs.fa ${j} > ${k}_flye_output/anvio_pipeline/${k}_contigs_${j}_mapped.sam ; done`
+
+Mapped read files were reformatted and sorted with the following command:
+
+`for i in *.fasta ; do j=$( echo $i | sed 's/.fasta//' ) ; do ${j}_flye_output/anvio_pipeline/${j}_contigs_${k}_mapped.sam
+
 
 
 
