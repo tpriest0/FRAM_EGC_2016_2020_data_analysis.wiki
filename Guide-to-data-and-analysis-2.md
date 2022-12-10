@@ -1,10 +1,10 @@
 This wiki page describes the analysis and results presented in the manuscript "Variations in Atlantic water influx and sea-ice cover drive taxonomic and functional shifts in Arctic marine bacterial communities".
 
-# Description of the raw data and files provided in this repository
+## Description of the raw data and files provided in this repository
 
-For this study, a total of 84 samples of 16S amplicon sequences were generated along with nine PacBio HiFi read metagenomes.
+For our study, a total of 84 samples of 16S amplicon sequences were generated along with nine PacBio HiFi read metagenomes.
 
-The amplicon data spanned a total of four years (2016 - 2020), but incorporates two 2-year time-series from samples collected at fixed moorings in the East Greenland Current in the Fram Strait. 
+The amplicon data spanned a total of four years (2016 - 2020), but incorporates two, two-year time-series from samples collected at two distinct locations using autonomous samplers attached to moorings in the East Greenland Current of the Fram Strait. 
 
 The amplicon sequences were processed using DADA2 along with the SILVA NR99 Ref 138 database for taxonomic classification. For details on the DADA2 pipeline employed, see _________________________.
 
