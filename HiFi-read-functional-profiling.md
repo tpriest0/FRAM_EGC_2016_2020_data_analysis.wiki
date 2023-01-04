@@ -1,7 +1,33 @@
 ## Read functional profiling
 
-**Databases used in functional annotation:**
-> UniProtKB - release 02.2022 
+The metagenomic hifi reads were functionally annotated using a custom bash script. The bash script effectively runs a number of different annotation steps in sequence and then combines the outputs into a tabular table format. 
+
+Outlined below are the steps that are taken within the bash script in terms of searching against databases. The input used is the fasta formatted raw read file containing PacBio HiFi reads.
+
+### Step 1: Gene prediction
+
+Open reading frames were predicted using prodigal (v2.6.3):
+
+`prodigal -i file.fasta -m -g 11 -p metagenome -f sco -q -c`
+
+### Step 2: Gene annotation against UniProtKB (Swiss-Prot) database
+
+The review UniProtKB (Swiss-Prot) database was downloaded from - https://www.uniprot.org/help/downloads - in February 2022. The downloaded fasta file was converted into a diamond (v2) database using the following command:
+
+`diamond makeblastdb -in uniprotkb_database.fasta -db uniprotkb_database.dmnd -threads 20`
+
+A diamond blastp search was then performed using the predicted amino acid gene sequences against the UniProtKB database (release 02.2022):
+
+`diamond blastp --query gene_seqs.faa --db uniprotkb_database.dmnd --evalue 1E-10 --id 40 --query-cover 50 --sensitive --threads 20`
+
+### Step 3: Barrnap used to identify SSU rRNA sequences
+
+Barrnap was used to predict rRNA gene sequences. In order to be applicable for all types of data, barrnap is run sequentially against the bacteria, archaea and eukarya kingdoms and the results subsquently concatenated and dereplicated (in the case that hits were identified for the same sequence whilst running under archaea and bacteria mode).
+
+- Barrnap is run with default settings
+
+
+
 
 > Pfam - entire Pfam hmm profile database obtained May 2022
 
