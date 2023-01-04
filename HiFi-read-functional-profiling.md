@@ -1,111 +1,89 @@
 ## Read functional profiling
 
-The metagenomic hifi reads were functionally annotated using a custom bash script. The bash script effectively runs a number of different annotation steps in sequence and then combines the outputs into a tabular table format. 
+The metagenomic HiFi reads were functionally annotated using a custom bash script. The bash script effectively runs a number of different annotation steps in sequence and then combines the outputs into a tabular table format. 
 
 Outlined below are the steps that are taken within the bash script in terms of searching against databases. The input used is the fasta formatted raw read file containing PacBio HiFi reads.
 
-### Step 1: Gene prediction
+All annotation steps were performed using either diamond blast (v2.0.11) or HMMER (v3.2.1) unless otherwise stated.
 
-Open reading frames were predicted using prodigal (v2.6.3):
+### Step 1: Prediction of open read frames and initial gene annotation
 
-`prodigal -i file.fasta -m -g 11 -p metagenome -f sco -q -c`
+Open reading frames were predicted and an initial gene annotation obtained using Prokka (v1.14.6):
 
-### Step 2: Gene annotation against UniProtKB (Swiss-Prot) database
+`prokka --quiet --centre X --compliant --outdir FILENAME --prefix FILENAME --genus FILENAME --cdsrnaolap --metagenome --cpus 1 FILENAME.fasta`
 
-The review UniProtKB (Swiss-Prot) database was downloaded from - https://www.uniprot.org/help/downloads - in February 2022. The downloaded fasta file was converted into a diamond (v2) database using the following command:
+### Step 2: Annotation of carbohydrate-active enzymes
 
-`diamond makeblastdb -in uniprotkb_database.fasta -db uniprotkb_database.dmnd -threads 20`
+Carbohydrate-active enzymes (CAZymes) were annoted using a two-step process, including a hmmscan against the dbCAN database and diamond blastp search against the cazyDB database.
 
-A diamond blastp search was then performed using the predicted amino acid gene sequences against the UniProtKB database (release 02.2022):
+The dBCAN v10 and the CAZyDB (09242021 release) databases were downloaded from https://bcb.unl.edu/dbCAN2/download/
 
-`diamond blastp --query gene_seqs.faa --db uniprotkb_database.dmnd --evalue 1E-10 --id 40 --query-cover 50 --sensitive --threads 20`
+The dbCAN database was converted into a hmm profile database and queried against using HMMER with the following command:
 
-### Step 3: Barrnap used to identify SSU rRNA sequences
+`hmmscan --domtblout OUTPUT.dbCAN.out.dm --cpu 1 -E 1e-5 dbCAN-HMMdb-V10.txt INPUT.faa > OUTPUT.dbCAN.out`
 
-Barrnap was used to predict rRNA gene sequences. In order to be applicable for all types of data, barrnap is run sequentially against the bacteria, archaea and eukarya kingdoms and the results subsquently concatenated and dereplicated (in the case that hits were identified for the same sequence whilst running under archaea and bacteria mode).
+The output domain hits were subsequently filtered by applying a "Minimum query coverage of 40%" threshold.
 
-- Barrnap is run with default settings
+The genes that had a successful hit to the dbCAN database were then extracted and used for a search against the CAZyDB database. 
 
+The CAZyDB database was converted into a diamond blast (v2) database and queried against using diamond blastp with the following command:
 
+`diamond blastp -q OUTPUT_hits_from_dbcan_search.faa -d cazydb_2021_database.dmnd -p 20 -b 5 -o INPUT_CAZyme_seqs_diamond.out --outfmt 6 -k 15 --evalue 1e-20 --query-cover 40 --id 30 --more-sensitive --quiet`
 
+### Step 3: Annotation of TonB-dependent transports (TBDT's)
 
-> Pfam - entire Pfam hmm profile database obtained May 2022
+A single, local HMM profile database was made using all available TIGRFAM HMM profiles for TBDTs, which includes TIGR01352, TIGR01776, TIGR01778, TIGR01779, TIGR01782, TIGR01783, TIGR01785, TIGR01786, TIGR02796, TIGR02797, TIGR02803, TIGR02804, TIGR02805, TIGR04056, TIGR04057.
 
-> dbCAN - version 10
+This database was then searched using the following command:
 
-> CAZyDB - 2021
+`hmmscan --domtblout OUTPUT.TonB.out.dm --cpu 1 --cut_ga TonB_TIGRFAMS.txt INPUT.faa > OUTPUT.TonB.out`
 
-> MEROPS - version 12.1
+The output domain hits were subsequently filtered by a minimum query coverage of 40% and a minimum e-value threshold of 1E-5.
 
-> SulfAtlas - version 1.3
+### Step 4: Annotation of sulfatases
 
-> TonB TIGRFAM profiles (TIGR01352, TIGR01776, TIGR01778, TIGR01779, TIGR01782, TIGR01783, TIGR01785, TIGR01786, TIGR02796, TIGR02797, TIGR02803, TIGR02804, TIGR02805, TIGR04056, TIGR04057)
+The SulfAtlas datbase (v1.3) was downloaded from - http://application.sb-roscoff.fr/blast/blast_sulfatlas/download.html - and converted into diamond v2 blast database.
 
-> Transporter classification database (version from 20.08.2021)
+Gene sequences were queried against the database using the following command:
 
-> KEGG HMM database (version from April 2022)
+`diamond blastp -q INPUT.faa -d sulfatlas_v1.3.dmnd -p 20 -b 5 -o OUTPUT.SulfAtlas_hits.out --outfmt 6 -k 1 --evalue 1e-5 --query-cover 50 --id 40 --sensitive --quiet`
 
-### Step 1: Gene prediction
-Open reading frames were predicted using fraggenescan 
-- fraggenescan parameters: complete=1 train=sanger_5
+### Step 5: Annotation of peptidases
 
-### Step 2: Gene annotation against UniProtKB database
-A diamond blastp search is performed using the predicted gene sequences against the UniProtKB database.
-- diamond blast search parameters: '--evalue 1E-10 --id 40 --query-cover 50 --sensitive'
+The MEROPS datbase (v12.1) was downloaded from - https://www.ebi.ac.uk/merops/download_list.shtml (merops_scan version) - and converted into diamond v2 blast database.
 
-### Step 3: Barrnap to identify SSU rRNA sequences
-Barrnap is used to predict rRNA gene sequences. In order to be applicable for all types of data, barrnap is run sequentially against the bacteria, archaea and eukarya kingdoms. 
-- Barrnap is run with default settings
+Gene sequences were queried against the database using the following command:
 
-### Step 4: Hmmsearch against the entire pfam database 
-A hmmsearch is performed using gene sequences against the entire pfam protein family database (pfam_A.hmm). 
-- hmmsearch parameters: '--cut_ga'
+`diamond blastp -q INPUT.faa -d merops_scan_12_1.dmnd -p 20 -b 5 -o OUTPUT.MEROPS_hits.out --outfmt 6 -k 1 --evalue 1e-5 --query-cover 50 --id 40 --sensitive --quiet`
 
-The resulting hits are then further filtered to ensure a minimum query coverage of 40%. After applying this filtering step, the top domain hit per query is kept, based on lowest e-value and highest score. 
+### Step 6: Annotation of transporter genes
 
-### Step 5: Kofamscan to obtain KEGG orthologous gene annotations
-Kofamscan is a software that will perform searches against HMM profiles of the KEGG orthologous gene families. 
-- Kofamscan parameters: '-E 0.0001 -f detail-tsv --report-unnanotated'
+Transporter genes were annotated based on their assignment to transporter gene families designated in the Transporter Classification Database (TCD). The hmm profile version of the TCD was downloaded from https://www.tcdb.org/download.php 
 
-### Step 6: Hmmsearch against the Transporter Classification Database (TCDB)
-The 1701 transporter families in the TCDB database are searched using hmmsearch. 
-- hmmsearch parameters: '-E 1E-10'
-The resulting hits are then further filtered to ensure a minimum query coverage of 40%. After applying this filtering step, the top domain hit per query is kept, based on lowest e-value and highest score.
+Gene sequences were queried against the database using the following command:
 
-### Step 7: CAZyme prediction using HMMscan against dbCAN database
-The first CAZyme gene prediction is performed using HMMscan against the dbCAN database. The database file contains HMM profiles of CAZyme gene families, see the dbCAN website for more information about these.
--hmmscan parameters used: '-E 1E-15'
+`hmmscan --domtblout OUTPUT.transporters.out.dm --cpu 1 -E 1E-10 /bioinf/home/tpriest/databases/transporters/tcDoms/tcDomsGlobal/tcDoms.hmm {INPUT.faa > OUTPUT.transporters.out`
 
-The output is then further filtered based on a minimum query coverage of 35%.
+### Step 7: Annotation of genes using kofamscan and the KEGG database
 
-### Step 8: CAZyme prediction using blastp against CAZy database
-At this stage, the predicted CAZyme gene sequences produced from the dbCAN search are then used in a diamond blastp search against the CAZydb. The reason for using the predictions by dbCAN is because we only want annotations when both databases identify the gene as belonging to a CAZy family. 
-- diamond blast search parameters: '-E 1E-20 -k 1 --query-cover 50 --id 40 --sensitive' 
+The tool kofamscan (v1.3.0) was used to annotate genes against the HMM profile KEGG database. The HMM profile KEGG database was downloaded from - https://www.genome.jp/ftp/db/kofam/ - in November 2021.
 
-### Step 9: Prediction of TonB-dependent transporters using TIGRFAM HMM profiles
-A set of TIGRFAM HMM profiles that encompass different TonB-dependent transporter gene families are searched using hmmscan. 
-- hmmscan parameters: 'cut_ga'
+Kofamscan was run using the following command:
 
-The resulting hits are then further filtered to ensure an e-value <1E-5 and minimum query coverage of 40%. After applying this filtering step, the top domain hit per query is kept, based on lowest e-value and highest score.
-
-### Step 10: Prediction of peptidases using the MEROPS database
-MEROPS is a database specifically curated for peptidases. This step involves running a blastp search against the representative protein sequences from each peptidase family in the MEROPS database.
-- diamond blast search parameters: '-E 1E-4 -k 1 --query-cover 50 --id 40 --sensitive'
-
-### Step 11: Prediction of sulfatase genes using the SulfAtlas database 
-SulfAtlas is a database specifically curated for sulfatase genes, although it contains other genes too. The search against this database is performed using diamond blastp.
-- diamond blast parameters: '-k 1 --evalue 1e-5 --query-cover 50 --id 40 --sensitive' 
-
+`exec_annotation -o OUTPUT_kofam_annotations.txt --profile /databases/kofam/profiles/ -k /databases/kofam/ko_list -E 0.01 --cpu=20 -f detail-tsv --report-unannotated INPUT.faa`
 
 ## Read taxonomic profiling 
 
 **Databases used in taxonomic annotation script:**
 
->Custom-made GTDB database - r207
+> Custom-made GTDB database - r207
 
 This GTDB database was made following this procedure:
-1) Download protein predictions of all GTDB species-representatives in release r207
-2) Cluster sequences within each genome at a 97% identity level (just to remove any redundancy) and then cluster sequences from all genomes at 99% identity level
+
+1) Download predicted gene, amino acid sequences in of all GTDB species-representatives (release r202) from - https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/genomic_files_reps/gtdb_proteins_aa_reps_r202.tar.gz
+
+2) Cluster sequences from all genomes at 99% identity level to remove redundancy and reduce database size
+
 3) Format the dataset into a NCBI-style database with nodes.dmp, names.dmp, merged.dmp and delnodes.dmp files as well as generate an accession2taxid file. For this, I used already available scripts that can be found at https://github.com/nick-youngblut
 4) Format the database for diamond
 
