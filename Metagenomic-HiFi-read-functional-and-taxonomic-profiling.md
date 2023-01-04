@@ -76,6 +76,8 @@ Kofamscan was run using the following command:
 
 The PacBio HiFi reads were taxonomically classified against the GTDB species-representatives. A custom pipeline was used and employed diamond blast searching against a local GTDB species representatives protein sequence database.
 
+### Constructing protein GTDB database
+
 Step 1: Constructing the GTDB protein blast database
 a) Download predicted gene, amino acid sequences of all GTDB species-representatives (release r202) from - https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/genomic_files_reps/gtdb_proteins_aa_reps_r202.tar.gz
 
