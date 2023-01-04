@@ -1,14 +1,27 @@
 ## Raw data
 
-A total of 84 samples of 16S amplicon sequences were generated. The samples were collected using autonomous samplers attached to fixed moorings over a four-year period in the East Greenland Current of the Fram Strait. More specifically, two locations were sampled for a period of two years each (one from 2016 - 2018 and one from 2018 - 2020). The samples include 1 L of seawater filtered onto a 0.2 µm membrane filter. For more details on sampling, see 'Materials and Methods' section of our paper.
+A total of 84 samples were subject to DNA extraction, 16S rRNA gene amplification and paired-end short-read sequencing (Illumina). The samples were collected using autonomous samplers attached to fixed moorings over a four-year period in the East Greenland Current of the Fram Strait. More specifically, two locations were sampled for a period of two years each (one from 2016 - 2018 and one from 2018 - 2020). The samples include 1 L of seawater filtered onto a 0.2 µm membrane filter. For more details on sampling, see 'Materials and Methods' section of our paper.
 
-### Processing of raw data 
+### Processing of raw 16S rRNA gene amplicon data
 
-### Processing of 16S amplicon data using DADA2
+The 84 samples were sequenced in __XXXX___ number of libraries.
+
+Step 1) Demultiplex libraries
+
+Libraries were demultiplex using ______, with the following command:
+
+
+Step 2) Quality filtering
+
+The sequences were subject to quality filtering using ______, with the following command:
+
+
+
+### Generating Amplicon Sequence Variants using DADA2
 
 The 16S amplicon data was processed using the DADA2 program in RStudio. A copy of the R script used is provided under the 'Scripts' section of this repository.
 
-The output from the DADA2 script along with the collected metadata was subsequently used for all statistical analysis and generation of figures. These files are also provided under the 'Data' section of this repository and include: 
+The output from the DADA2 script along with the metadata for the samples was subsequently used for all statistical analysis in our study. nd generation of figures. These files are also provided under the 'Data' section of this repository and include: 
 
 1. FRAM_RAS_EGC_ASV_raw (ASV abundance matrix - output from DADA2 pipeline)
 2. FRAM_RAS_EGC_ASV_rel (ASV relative abundance matrix - output from DADA2 pipeline)
