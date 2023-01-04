@@ -69,9 +69,11 @@ Bins with >50% completeness and <5% contamination were manually refined using th
 In order to manually refine bins using Anvi'o interactive interface, several steps need to be completed first.
 
 Step 1) Create anvi'o contigs database:
+
 `anvi-gen-contigs-database -f complete_contigs.fa -o complete_contigs.db -T 15`
 
 Step 2) Predict open reading frames and identify single copy genes on contigs:
+
 `anvi-run-hmms -c complete_contigs.db -T 15`
 `anvi-run-scg-taxonomy -c complete_contigs.db -T 15`
 
