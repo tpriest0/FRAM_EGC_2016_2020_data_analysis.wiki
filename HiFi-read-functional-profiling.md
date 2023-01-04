@@ -74,27 +74,65 @@ Kofamscan was run using the following command:
 
 ## Read taxonomic profiling 
 
-**Databases used in taxonomic annotation script:**
+The PacBio HiFi reads were taxonomically classified against the GTDB species-representatives. A custom pipeline was used and employed diamond blast searching against a local GTDB species representatives protein sequence database.
 
-> Custom-made GTDB database - r207
+Step 1: Constructing the GTDB protein blast database
+a) Download predicted gene, amino acid sequences of all GTDB species-representatives (release r202) from - https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/genomic_files_reps/gtdb_proteins_aa_reps_r202.tar.gz
 
-This GTDB database was made following this procedure:
+b) Uncompress the downloaded file (keeping the compressed original). This will result in two directories, one for protein sequences of archaea representatives and one for bacteria representatives. Reformat fasta headers in both directories:
 
-1) Download predicted gene, amino acid sequences in of all GTDB species-representatives (release r202) from - https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/genomic_files_reps/gtdb_proteins_aa_reps_r202.tar.gz
+`sed -i 's/ #.*//g' *.faa`
 
-2) Cluster sequences from all genomes at 99% identity level to remove redundancy and reduce database size
+b) Cluster the gene sequences from within each genome at 97% identity to remove redundancy and shrink dataset size. Once complete for archaea and bacteria representatives, combine all gene sequences into single file.
 
-3) Format the dataset into a NCBI-style database with nodes.dmp, names.dmp, merged.dmp and delnodes.dmp files as well as generate an accession2taxid file. For this, I used already available scripts that can be found at https://github.com/nick-youngblut
-4) Format the database for diamond
+`for i in *.faa; do cd-hit -g 1 -t 1 -T 15 -c 0.97 -i "$i" -o "$i"_97;done`
+
+c) Download the metadata and taxonomy information for archaea and bacteria species representatives here - https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/
+
+Combine the files to have a single metadata and single taxonomy file.
+
+d) Create NCBI style taxonomy structure for GTDB protein database. This was performed using scripts provided under Nick Youngblut's github repository (https://github.com/nick-youngblut/gtdb_to_taxdump).
+
+The 'gtdb_to_taxdump.py' script can be fed both the single, combined metadata and single, combined taxonomy file to generate the nodes.dmp and nodes.dmp files. e.g. :
+
+`gtdb_to_taxdump.py -o ./ -t species_reps_metadata.tsv taxonomy.tsv`
+
+The 'gtdb_to_diamond.py' script should be given the download original tar file 'gtdb_proteins_aa_reps_r202.tar.gz' along with the generated nodes.dmp and names.dmp in order to create the prot2accession file e.g. :
+
+`gtdb_to_diamond.py -o ./ protein_faa_reps.tar.gz names.dmp nodes.dmp`
+
+Once these steps are complete, you can generate a diamond blastp database using the single, dereplicated protein sequence fasta file along with the nodes.dmp and names.dmp files, e.g. :
+
+`diamond makedb --in gtdb_species_reps_protein_clustered97.faa --db gtdb_species_reps_protein_clustered97.db --taxonmap accession2taxid.tsv --taxonnodes nodes.dmp --taxonnames names.dmp --threads 12`
 
 ## Taxonomic classification script
 
-Using the a local GTDB protein database, a bash script was used to taxonomic classify HiFi reads.
+Using the local GTDB protein database, a bash script was used to taxonomically classify HiFi reads.
 
 Here is an overview of the steps performed in the script. There are several reformatting and other steps involved but these are the key ones:
 
-1) Diamond blastp search against the GTDB or NCBI NR database, with some initial thresholds to prevent false positives and keep only a range of good hits. Parameters used: --id=50, --query-cover=60, --top=5, --fast
-2) Use the Last Common Ancestor (LCA) algorithm from taxonkit to calculate the LCA for each protein
-3) Combine all LCA's from each protein into a list for each contig and then calculate the LCA for each contig
-4) Convert LCA taxid for each contig into lineage and produce a 3-column tab-delimited file in the following format:
-Column 1 = contig name, Column 2 = taxid of LCA, Column 3=Lineage of LCA
+1) Diamond blastp search against the GTDB database. Minimal parameters are specified here for speed purposes. Quality filtration will be performed on the blast output file: 
+
+`diamond blastp --query INPUT_proteins.faa --db gtdb_species_reps_protein_clustered97.db --top 5 --fast --block-size 4 --threads 25 --outfmt 100 --out OUTPUT_alignment.daa --taxonmap accession2taxid.tsv --taxonnodes nodes.dmp`
+
+2) Filter blast output
+
+The diamond blastp hits were filtered according to the following threshold: 
+* >60% identity threshold
+* E-value = 1E-10
+* >40% query coverage
+
+3) Use the Last Common Ancestor (LCA) algorithm from taxonkit (https://bioinf.shenwei.me/taxonkit/) to calculate the LCA for each gene. Example command:
+
+`while read -r line; do taxonkit lca --data-dir /databases/gtdb_taxonomic_classification_DB \`
+`-U -s "," -i 2 -j 10 ; done < SAMPLE_GTDB_hits_top5_refined_protein_taxid_list.txt > SAMPLE_GTDB_hits_top5_refined_protein_lowest_taxid.txt`
+
+4) Concatenate the assigned LCA from each gene at the read level 
+
+5) Calculate the LCA for the read based on the list of containing gene LCA's 
+
+6) Convert LCA taxid for each contig into lineage and produce a 3-column tab-delimited file in the following format:
+Column 1 = contig name, Column 2 = taxid of LCA, Column 3=Lineage of LCA. A script provided by taxonkit can be used to do this. Example command: 
+
+`while read -r line; do taxonkit lineage --data-dir /databases/gtdb_taxonomic_classification_DB \
+-i 2 -j 10 ; done < SAMPLE_GTDB_hits_top5_refined_read_lowest_taxid.txt > SAMPLE_GTDB_read_taxonomy.txt`
