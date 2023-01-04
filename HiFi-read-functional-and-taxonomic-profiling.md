@@ -1,4 +1,4 @@
-## Read functional profiling
+# Read functional profiling
 
 The metagenomic HiFi reads were functionally annotated using a custom bash script. The bash script effectively runs a number of different annotation steps in sequence and then combines the outputs into a tabular table format. 
 
@@ -72,7 +72,7 @@ Kofamscan was run using the following command:
 
 `exec_annotation -o OUTPUT_kofam_annotations.txt --profile /databases/kofam/profiles/ -k /databases/kofam/ko_list -E 0.01 --cpu=20 -f detail-tsv --report-unannotated INPUT.faa`
 
-## Read taxonomic profiling 
+# Read taxonomic profiling 
 
 The PacBio HiFi reads were taxonomically classified against the GTDB species-representatives. A custom pipeline was used and employed diamond blast searching against a local GTDB species representatives protein sequence database.
 
