@@ -7,7 +7,7 @@ The analysis described in detail under this repository is broken into four compo
 
 2) Network analysis
 
-3) Taxonomic and functional profiling of metagenomic long reads
+3) [Metagenomic HiFi read functional and taxonomic profiling](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/wiki/Metagenomic-HiFi-read-functional-and-taxonomic-profiling)
 
 4) Recovery of metagenome-assembled genomes
 
