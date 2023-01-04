@@ -21,12 +21,22 @@ The sequences were subject to quality filtering using ______, with the following
 
 The 16S amplicon data was processed using the DADA2 program in RStudio. A copy of the R script used is provided under the 'Scripts' section of this repository.
 
-The output from the DADA2 script along with the metadata for the samples was subsequently used for all statistical analysis in our study. nd generation of figures. These files are also provided under the 'Data' section of this repository and include: 
+The output from the DADA2 script along with the metadata for the samples was subsequently used for all statistical analysis in our study.
+
+These files are provided under the 'Data' section of this repository and include: 
 
 1. FRAM_RAS_EGC_ASV_raw (ASV abundance matrix - output from DADA2 pipeline)
 2. FRAM_RAS_EGC_ASV_rel (ASV relative abundance matrix - output from DADA2 pipeline)
 3. FRAM_RAS_EGC_ASV_taxa (ASV taxonomic classification matrix - output from DADA2 pipeline)
 4. FRAM_RAS_EGC_ASV_meta (Metadata and measured environmental parameters for amplicon sampling time points)
+
+The complete statistical analysis pipeline along with code for generating figures is provided under the 'Scripts' section of this repository and is called:
+
+
+
+Using the 4 input files above along with the statistical analyses R-script, you should be able to replicate our results and most of the figures from our paper.
+
+The following section provides more detail on the statistical analysis performed.  
 
 ### Statistical analysis of 16S amplicon data
 
