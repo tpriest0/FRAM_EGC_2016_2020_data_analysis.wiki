@@ -105,7 +105,7 @@ Once these steps are complete, you can generate a diamond blastp database using 
 
 `diamond makedb --in gtdb_species_reps_protein_clustered97.faa --db gtdb_species_reps_protein_clustered97.db --taxonmap accession2taxid.tsv --taxonnodes nodes.dmp --taxonnames names.dmp --threads 12`
 
-## Taxonomic classification script
+### Taxonomic classification script
 
 Using the local GTDB protein database, a bash script was used to taxonomically classify HiFi reads.
 
