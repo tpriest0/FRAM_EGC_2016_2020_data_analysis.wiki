@@ -9,6 +9,6 @@ The analysis described in detail under this repository is broken into four compo
 
 3) [Metagenomic HiFi read functional and taxonomic profiling](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/wiki/Metagenomic-HiFi-read-functional-and-taxonomic-profiling)
 
-4) Recovery of metagenome-assembled genomes
+4) [Recovery of metagenome-assembled genomes](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/wiki/Recovery-of-metagenome-assembled-genomes)
 
 In addition to the describe pipelines and provided code, under the [Scripts and Data](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/tree/main/Scripts_and_Data) section of this repository, you will find the necessary R scripts and data files.
