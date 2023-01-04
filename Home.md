@@ -3,7 +3,7 @@ Repository containing data files, analysis pipelines and scripts to replicate th
 
 The analysis described in detail under this repository is broken into four components:
 
-1) 16S rRNA gene amplicon analysis
+1) [16S rRNA gene amplicon analysis](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/wiki/16S-amplicon-data-processing-and-analysis)
 
 2) Network analysis
 
