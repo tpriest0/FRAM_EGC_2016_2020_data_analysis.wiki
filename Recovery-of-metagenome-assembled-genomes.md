@@ -28,11 +28,11 @@ The contig files were then concatenated into a single file that will be used thr
 
 ### Determining sequencing depth of contigs
 
-To generate depth information for the binning programs, raw reads from all nine metagenomes were recruited to each of the filtered contig files using minimap2 v2.24 with the following command:
+To generate depth information for the binning programs, raw reads from all nine metagenomes were recruited to each of the filtered contig files using [Minimap2](https://github.com/lh3/minimap2) v2.24 with the following command:
 
 `for i in SAMPLE1 SAMPLE2 SAMPLE3 SAMPLE4 SAMPLE5 SAMPLE6 SAMPLE7 SAMPLE8 SAMPLE9 ; do minimap2 -ax map-hifi --MD --no-long-join --sam-hit-only -t 10 complete_contigs.fa ${i}.fasta > complete_contigs_${i}_mapped.sam ; done`
 
-Mapped read files were converted from sam to bam format. 
+Mapped read files were converted from sam to bam format using samtools: 
 
 `for i in *.sam ; do j=$( echo $i | sed 's/.sam//' ) ; samtools view -Sh -F 4 -b ${i} > ${j}.bam ; done`
 
@@ -40,7 +40,7 @@ Bamfiles were indexed and sorted using a script from Anvi'o (anvi-init-bam):
 
 `for i in *.bam ; do j=$( echo $i | sed 's/.sam//' ) ; anvi-init-bam ${i} -o ${j}_sorted.bam -T 15 ; done`
 
-Determining sequencing depth for contigs in each file using script from Metabat2 : 
+Determining sequencing depth for contigs in each file using script from [Metabat2](https://bitbucket.org/berkeleylab/metabat/src/master/) : 
 
 `jgi_summarize_bam_contig_depths --outputDepth contig_depth.txt *sorted.bam`
 
