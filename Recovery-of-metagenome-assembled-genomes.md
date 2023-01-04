@@ -58,7 +58,7 @@ Vamb was run three times, using different sets of parameters:
 
 ### Quality filtering of metagenomic bins
 
-The CheckM (v1) tool was used to estimate the completeness and contamination of bins derived from the above-three binning steps using the following command (run on each of the three binning outputs)
+The [CheckM](https://github.com/Ecogenomics/CheckM) (v1) tool was used to estimate the completeness and contamination of bins derived from the above-three binning steps using the following command (run on each of the three binning outputs)
 
 `checkm lineage_wf -x fa -t 15 binning_output/version1/ binning_output/version1/checkm_output`
 
