@@ -8,13 +8,13 @@ Each of the nine samples was processed individually for assembly and binning. Fo
 
 ### Assembly using MetaFlye
 
-Metagenomic assembly was performed using metaflye v2.8 (conda installation) with the following command:
+Metagenomic assembly was performed using [Metaflye](https://github.com/fenderglass/Flye) v2.8 (conda installation) with the following command:
 
 `flye --pacbio-hifi SAMPLE1.fasta --keep-haplotypes --hifi-error 0.01 --meta -t 20 -o SAMPLE1_flye_output`
 
 The assembly graphs were manually inspected using Bandage. 
 
-Small contigs were removed and the names of contigs reformatted using a script from the Anvi'o package v7.1 (conda installed) - https://anvio.org/ . The following command was used:
+Small contigs were removed and the names of contigs reformatted using a script from the [Anvi'o](https://anvio.org/) package v7.1 (conda installed). The following command was used:
 
 `anvi-script-reformat-fasta SAMPLE1_flye_output/assembly.fasta -o SAMPLE1_flye_output/SAMPLE1_contigs.fa -l 10000 --simplify-names`
 
