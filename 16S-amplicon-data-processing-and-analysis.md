@@ -30,14 +30,9 @@ These files are provided under the 'Data' section of this repository and include
 3. FRAM_RAS_EGC_ASV_taxa (ASV taxonomic classification matrix - output from DADA2 pipeline)
 4. FRAM_RAS_EGC_ASV_meta (Metadata and measured environmental parameters for amplicon sampling time points)
 
-The complete statistical analysis pipeline along with code for generating figures is provided under the 'Scripts' section of this repository and is called:
+The complete statistical analysis pipeline along with the code for generating figures is provided as a single R script under the 'Scripts' section of this repository:
 
+[R_script_statistical_analysis_and_figures.R](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/blob/main/R_script_for_statistical_analysis_and_figures.R)
 
-
-Using the 4 input files above along with the statistical analyses R-script, you should be able to replicate our results and most of the figures from our paper.
-
-The following section provides more detail on the statistical analysis performed.  
-
-### Statistical analysis of 16S amplicon data
-
-Using the input files above, we performed an array of statistical analyses in order to investigate the ecology of microbial communities over the sampled four-year time period. A complete R-Script for this analysis is provided under the 'Scripts' section of this repository.
+Using the 4 data files above along with the statistical analysis R script, you should be able to replicate our results and most of the figures from our paper.
+  
