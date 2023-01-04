@@ -11,4 +11,4 @@ The analysis described in detail under this repository is broken into four compo
 
 4) Recovery of metagenome-assembled genomes
 
-In addition to the describe pipelines and provided code, under the Scripts and Data section of this repository, you will find the necessary R scripts and data files.
+In addition to the describe pipelines and provided code, under the [Scripts and Data](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/tree/main/Scripts_and_Data) section of this repository, you will find the necessary R scripts and data files.
