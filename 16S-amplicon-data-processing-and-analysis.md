@@ -1,8 +1,6 @@
-## Raw data
-
 A total of 84 samples were subject to DNA extraction, 16S rRNA gene amplification and paired-end short-read sequencing (Illumina). The samples were collected using autonomous samplers attached to fixed moorings over a four-year period in the East Greenland Current of the Fram Strait. More specifically, two locations were sampled for a period of two years each (one from 2016 - 2018 and one from 2018 - 2020). The samples include 1 L of seawater filtered onto a 0.2 µm membrane filter. For more details on sampling, see 'Materials and Methods' section of our paper.
 
-### Processing of raw 16S rRNA gene amplicon data
+## Processing of raw 16S rRNA gene amplicon data
 
 The 84 samples were sequenced in __XXXX___ number of libraries.
 
@@ -17,7 +15,7 @@ The sequences were subject to quality filtering using ______, with the following
 
 
 
-### Generating Amplicon Sequence Variants using DADA2
+## Generating Amplicon Sequence Variants using DADA2
 
 The 16S amplicon data was processed using the DADA2 program in RStudio. A copy of the R script used is provided under the 'Scripts' section of this repository.
 
