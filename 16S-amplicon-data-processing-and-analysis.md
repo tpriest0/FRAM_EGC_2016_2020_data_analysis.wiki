@@ -23,13 +23,13 @@ The output from the DADA2 script along with the metadata for the samples was sub
 
 These files are provided under the 'Data' section of this repository and include: 
 
-1. [FRAM_RAS_EGC_ASV_raw](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/blob/main/FRAM_RAS_EGC_ASV_raw.txt) (ASV abundance matrix - output from DADA2 pipeline)
-2. [FRAM_RAS_EGC_ASV_taxa](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/blob/main/FRAM_RAS_EGC_ASV_taxa.txt) (ASV taxonomic classification matrix - output from DADA2 pipeline)
-3. [FRAM_RAS_EGC_ASV_meta](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/blob/main/FRAM_RAS_EGC_ASV_meta.txt) (Metadata and measured environmental parameters for amplicon sampling time points)
+1. [FRAM_RAS_EGC_ASV_raw](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/blob/main/Scripts_and_Data/FRAM_RAS_EGC_ASV_raw.txt) (ASV abundance matrix - output from DADA2 pipeline)
+2. [FRAM_RAS_EGC_ASV_taxa](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/blob/main/Scripts_and_Data/FRAM_RAS_EGC_ASV_taxa.txt) (ASV taxonomic classification matrix - output from DADA2 pipeline)
+3. [FRAM_RAS_EGC_ASV_meta](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/blob/main/Scripts_and_Data/FRAM_RAS_EGC_ASV_meta.txt) (Metadata and measured environmental parameters for amplicon sampling time points)
 
 The complete statistical analysis pipeline along with the code for generating figures is provided as a single R script under the 'Scripts' section of this repository:
 
-[R_script_statistical_analysis_and_figures.R](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/blob/main/R_script_for_statistical_analysis_and_figures.R)
+[R_script_statistical_analysis_and_figures.R](https://github.com/tpriest0/FRAM_EGC_2016_2020_data_analysis/blob/main/Scripts_and_Data/R_script_for_statistical_analysis_and_figures.R)
 
 Using the 4 data files above along with the statistical analysis R script, you should be able to replicate our results and most of the figures from our paper.
   
