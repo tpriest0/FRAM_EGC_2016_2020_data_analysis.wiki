@@ -120,9 +120,9 @@ Here is an overview of the steps performed in the script. There are several refo
 2) Filter blast output
 
 The diamond blastp hits were filtered according to the following threshold: 
-* >60% identity threshold
+* \>60% identity threshold
 * E-value = 1E-10
-* >40% query coverage
+* \>40% query coverage
 
 3) Use the Last Common Ancestor (LCA) algorithm from taxonkit (https://bioinf.shenwei.me/taxonkit/) to calculate the LCA for each gene. Example command:
 
