@@ -18,6 +18,10 @@ Small contigs were removed and the names of contigs reformatted using a script f
 
 `anvi-script-reformat-fasta SAMPLE1_flye_output/assembly.fasta -o SAMPLE1_flye_output/SAMPLE1_contigs.fa -l 10000 --simplify-names`
 
+The sample name was then added to the beginning of each contig (necessary for binning tool later on):
+
+`for f in *output/*_contigs.fa; do sed -i "s/^>/>${f%.fa}_/g" "${f}"; done`
+
 ### Determining sequencing depth of contigs
 
 To generate depth information for the binning programs, raw reads from all nine metagenomes were recruited to each of the filtered contig files using minimap2 v2.24 with the following command:
@@ -34,6 +38,7 @@ Bamfiles were indexed and sorted using a script from Anvi'o (anvi-init-bam):
 
 ### Binning contigs
 
+Metagenomic contigs from all nine assemblies were 
 
 
 
